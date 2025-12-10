@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Shahin Personal Tools (SPT)</title>
+  <style>
+    body {
+      background: #121212;
+      color: #e0e0e0;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      padding: 30px;
+      margin: 0;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    h1 {
+      color: #4da6ff;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: #1e1e1e;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+    .features ul {
+      padding-left: 20px;
+    }
+    .features li {
+      margin: 8px 0;
+    }
+
+    /* Editable textarea for commands */
+    .command-section {
+      margin-bottom: 24px;
+    }
+    .command-section h3 {
+      margin-bottom: 10px;
+      color: #4da6ff;
+      font-size: 16px;
+    }
+    .code-textarea {
+      width: 100%;
+      background: #161616;
+      color: #4da6ff;
+      border: 1px solid #333;
+      border-radius: 8px;
+      padding: 12px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 13px;
+      line-height: 1.4;
+      resize: vertical;
+      min-height: 60px;
+      max-height: 150px;
+    }
+    .code-textarea:focus {
+      outline: 1px solid #4da6ff;
+    }
+
+    /* Copy button */
+    .copy-btn {
+      background: #2a2a2a;
+      color: #4da6ff;
+      border: 1px solid #333;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .copy-btn:hover {
+      background: #333;
+    }
+    .copy-btn:active {
+      transform: scale(0.98);
+    }
+    .copy-btn.copied {
+      color: #06d6a0;
+    }
+
+    footer {
+      margin-top: 30px;
+      color: #a0a0a0;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>⚡ Shahin Personal Tools (SPT)</h1>
+
+    <div class="card">
+      <h2>Welcome!</h2>
+      <p>This is your private dashboard — accessible only through the extension.</p>
+    </div>
+
+    <div class="card features">
+      <h2>✅ Features</h2>
+      <ul>
+        <li>Manage proxy settings (Direct / System / Custom JSON)</li>
+        <li>Group tabs by keyword, ungrouped tabs, or <strong>all tabs at once</strong></li>
+        <li>Discard tabs to free memory without closing them</li>
+        <li>Export your tab list as an HTML file</li>
+        <li>Check your real IP and location via Cloudflare</li>
+        <li>Access and customize Windows network commands</li>
+        <li>All data stays on your device — no tracking, no telemetry</li>
+      </ul>
+    </div>
+
+    <!-- Windows Network Commands - Editable -->
+    <div class="card">
+      <h2>💻 Windows Network Commands</h2>
+      <p>Run these in <strong>Command Prompt (as Administrator)</strong>. Edit interface name if needed (e.g., "Wi-Fi" → "Ethernet").</p>
+
+      <!-- Show Config -->
+      <div class="command-section">
+        <h3># Show Config</h3>
+        <textarea id="showConfig" class="code-textarea">netsh interface ip show config "Wi-Fi"
+netsh interface ip show config</textarea>
+        <button class="copy-btn" data-target="showConfig">📋 Copy</button>
+      </div>
+
+      <!-- Set DNS -->
+      <div class="command-section">
+        <h3>Set DNS</h3>
+        <textarea id="setDns" class="code-textarea">netsh interface ipv4 add dns "Wi-Fi" address=4.4.8.8 index=1
+netsh interface ipv4 add dns "Wi-Fi" address=8.8.8.8 index=2</textarea>
+        <button class="copy-btn" data-target="setDns">📋 Copy</button>
+      </div>
+
+      <!-- Remove DNS -->
+      <div class="command-section">
+        <h3>Remove Set DNS</h3>
+        <textarea id="removeDns" class="code-textarea">netsh interface ipv4 delete dns "Wi-Fi" all</textarea>
+        <button class="copy-btn" data-target="removeDns">📋 Copy</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🔒 Privacy Notice</h2>
+      <p>This extension never sends your data anywhere. All operations run locally in your browser.</p>
+    </div>
+
+    <footer>
+      Shahin Personal Tools (SPT) • Version 1.9
+    </footer>
+  </div>
+
+  <!-- External script (no inline JS) -->
+  <script src="dashboard.js"></script>
+</body>
+</html>

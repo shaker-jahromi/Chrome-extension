@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Shahin Personal Tools (SPT)",
+  "version": "1.9",
+  "description": "Personal toolkit for tabs, proxy, network info, and system commands.",
+  "permissions": [
+    "proxy",
+    "storage",
+    "tabs",
+    "tabGroups",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "https://www.cloudflare.com/"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  }
+}

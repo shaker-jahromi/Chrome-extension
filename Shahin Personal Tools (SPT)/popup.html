@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shahin Personal Tools (SPT)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+<h1>⚡ Shahin Personal Tools (SPT)</h1>    </header>
+
+    <!-- Network Info -->
+    <section class="network-section">
+      <h2>🌍 Your Network</h2>
+      <button id="fetchNetwork">Refresh Network Info</button>
+      <div id="network-details" class="network-details">
+        <em>Click "Refresh Network Info" to load your IP and location.</em>
+      </div>
+    </section>
+
+    <hr />
+
+<!-- Proxy -->
+<section>
+  <h2>🌐 Proxy Mode</h2>
+  <p style="font-size:12px; color:#a0a0a0; margin-bottom:10px;">
+    Affects or releases Chrome proxy control.
+  </p>
+  <label><input type="radio" name="mode" value="direct"> Disable Proxy (Direct)</label>
+  <label><input type="radio" name="mode" value="system"> Use System Proxy</label>
+  <label><input type="radio" name="mode" value="custom"> Custom Proxy (JSON)</label>
+  <label><input type="radio" name="mode" value="release"> 🔓 Let Other Extensions Control</label>
+  <textarea id="proxyJson" placeholder='{
+  "mode": "fixed_servers",
+  "rules": {
+    "singleProxy": {
+      "scheme": "http",
+      "host": "127.0.0.1",
+      "port": 8080
+    }
+  }
+}'></textarea>
+</section>
+
+    <hr />
+
+    <!-- Tabs -->
+    <section>
+      <h2>🔖 Tab Manager</h2>
+      <input type="text" id="input-text" placeholder="Keyword to group tabs (e.g., YouTube)" />
+      <div id="tab-list"></div>
+    </section>
+
+    <hr />
+
+    <!-- Actions -->
+    <section class="actions">
+      <button id="load_tabs">List All Tabs</button>
+      <button id="Group">Group by Keyword</button>
+      <button id="Group_Ungroups">Group Ungrouped Tabs</button>
+      <button id="groupAll">Group All Tabs</button>
+      <button id="openDashboard">Open Dashboard</button>
+      <button id="discard">Discard All Tabs</button>
+      <button id="down">Export Tab List</button>
+    </section>
+
+    <!-- About Button -->
+    <button id="aboutBtn" class="about-btn">ℹ️ About Us</button>
+
+    <footer>
+      <p>All data stays on your device • No tracking</p>
+    </footer>
+  </div>
+
+  <!-- About Modal -->
+  <div id="aboutModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h3>About me</h3>
+      <p>
+        This extension was designed in 2022 based on my usage. Then, in December 2025, it was enhanced with AI tools and uploaded to the Chrome Store.  
+      <br><br>
+      Mohammad Hamed Shakeri Jahromi (shaker.jahromiu@gmail.com)
+      </p><br><br><br>
+      <p>
+        🔒 <strong>Privacy First:</strong> No data is ever sent to external servers. 
+        All operations run locally in your browser.
+      </p>
+      <p>
+        Made with ❤️ for power users who value control, privacy, and efficiency.
+      </p>
+      <p style="font-size:12px; color:#a0a0a0; margin-top:16px;">
+        Version: 1.8 • Dark Theme Enabled
+      </p>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
